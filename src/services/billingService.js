@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import { BILLING_CONFIG } from '../constants/billingConfig';
 import { getPlatformSettings } from './admin/platformSettingsService';
 import * as auditService from './auditService';
@@ -101,6 +100,7 @@ export async function exportAllTenantDataZip() {
     ...clients.map((c) => csvHeaders.map((h) => csvEscape(c[h])).join(',')),
   ].join('\n');
 
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   zip.file('clients.csv', csvRows);
   zip.file('returns.json', JSON.stringify(returns, null, 2));

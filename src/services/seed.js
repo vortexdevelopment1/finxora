@@ -3,8 +3,28 @@ import { emptyReturn } from '../taxEngine/returnModel';
 import { buildDefaultAdminRoles } from './admin/staffRoleService';
 import * as blobStore from './blobStore';
 import * as db from './db';
-import { generateSampleForm16Blob } from './import/sampleForm16Pdf';
 import { DEFAULT_PLANS, getPlanLimits } from './plans';
+
+async function seedSampleForm16Blobs(specs) {
+  try {
+    const { generateSampleForm16Blob } = await import('./import/sampleForm16Pdf');
+    await Promise.all(
+      specs.map((spec) => {
+        const blob = generateSampleForm16Blob({
+          employerName: spec.employerName,
+          employerTan: spec.employerTan,
+          employeePan: spec.client.pan,
+          employeeName: spec.client.name,
+          grossSalary: spec.grossSalary,
+          totalTds: spec.totalTds,
+        });
+        return blobStore.putBlob(spec.blobKey, blob).catch(() => {});
+      })
+    );
+  } catch {
+    // Ignore blob seeding errors in environments without PDF/IndexedDB support
+  }
+}
 
 function buildSeedClientsForTenant(tenantId, usersForTenant, prefixChar) {
   const now = new Date().toISOString();
@@ -684,32 +704,21 @@ export function seedDatabase() {
     },
   ];
 
-  const seededDocs = sampleForm16Specs.map((spec) => {
-    const blob = generateSampleForm16Blob({
-      employerName: spec.employerName,
-      employerTan: spec.employerTan,
-      employeePan: spec.client.pan,
-      employeeName: spec.client.name,
-      grossSalary: spec.grossSalary,
-      totalTds: spec.totalTds,
-    });
-    blobStore.putBlob(spec.blobKey, blob).catch(() => {});
-    return {
-      id: spec.id,
-      blobKey: spec.blobKey,
-      tenantId: spec.tenantId,
-      clientId: spec.client.id,
-      ay: 'AY 2025-26',
-      category: 'Form 16',
-      name: `Form16_${spec.client.pan}_AY25-26.pdf`,
-      type: 'application/pdf',
-      size: blob.size || 2048,
-      uploadedBy: 'usr_sharma_owner',
-      uploadedByName: 'Rajesh Sharma',
-      date: now,
-      source: 'Generated',
-    };
-  });
+  const seededDocs = sampleForm16Specs.map((spec) => ({
+    id: spec.id,
+    blobKey: spec.blobKey,
+    tenantId: spec.tenantId,
+    clientId: spec.client.id,
+    ay: 'AY 2025-26',
+    category: 'Form 16',
+    name: `Form16_${spec.client.pan}_AY25-26.pdf`,
+    type: 'application/pdf',
+    size: 2048,
+    uploadedBy: 'usr_sharma_owner',
+    uploadedByName: 'Rajesh Sharma',
+    date: now,
+    source: 'Generated',
+  }));
 
   const coupons = [
     {
@@ -1042,6 +1051,8 @@ export function seedDatabase() {
   db.set('seeded', true);
   db.set('seed_version', 2);
   db.set('trial_default_ends', trialEndsAt);
+
+  return seedSampleForm16Blobs(sampleForm16Specs);
 }
 
 export function ensureSeeded() {
@@ -1053,5 +1064,5 @@ export function ensureSeeded() {
 export async function resetDemoData() {
   db.clearAll();
   await blobStore.clearAllBlobs();
-  seedDatabase();
+  await seedDatabase();
 }
