@@ -83,6 +83,7 @@ export default function ClientFormModal({
 
   const [revealedPassword, setRevealedPassword] = useState('');
   const revealTimerRef = useRef(null);
+  const topRef = useRef(null);
 
   const [consentOtpStep, setConsentOtpStep] = useState(false);
   const [consentOtp, setConsentOtp] = useState('');
@@ -160,6 +161,12 @@ export default function ClientFormModal({
     });
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      addToast({
+        type: 'danger',
+        title: 'Please check form fields',
+        message: Object.values(validationErrors)[0],
+      });
       return;
     }
 
@@ -181,6 +188,8 @@ export default function ClientFormModal({
       }
     } catch (err) {
       setErrors({ submit: err.message });
+      topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      addToast({ type: 'danger', title: 'Cannot Save Client', message: err.message });
     } finally {
       setSaving(false);
     }
@@ -221,7 +230,7 @@ export default function ClientFormModal({
         </>
       }
     >
-      <div className="space-y-6">
+      <div ref={topRef} className="space-y-6">
         {errors.submit && (
           <div className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
             {errors.submit}
