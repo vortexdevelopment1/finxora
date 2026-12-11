@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "./styles/variables.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--theme-text);
+    background-color: var(--theme-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+  }
+}
+
+.heading-page {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--theme-text);
+}
+
+.heading-section {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--theme-text);
+}
+
+.heading-card {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--theme-text);
+}
+
+.text-body {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--theme-text);
+}
+
+.text-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--theme-text);
+}
+
+.text-helper {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}
+
+.text-meta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}

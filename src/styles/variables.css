@@ -1,0 +1,98 @@
+:root {
+  --theme-primary: #1F5C4A;
+  --theme-primary-hover: #174A3B;
+  --theme-primary-soft: #E4EEE9;
+  --theme-sidebar: #14241E;
+  --theme-accent: #B8862B;
+  --theme-bg: #F6F3EC;
+  --theme-surface: #FFFDF8;
+  --theme-border: #E3DDD0;
+  --theme-text: #1C1F1D;
+  --theme-muted: #6B6A62;
+  --theme-success: #3B7D3A;
+  --theme-warning: #C27A12;
+  --theme-danger: #B3261E;
+  --theme-info: #3D6A84;
+  --theme-processed: #2C6E6A;
+  --theme-inverse: #FFFDF8;
+
+  --focus-ring-primary: 0 0 0 3px rgba(31, 92, 74, 0.22);
+  --focus-ring-danger: 0 0 0 3px rgba(179, 38, 30, 0.22);
+  --shadow-xs: 0 1px 2px rgba(20, 36, 30, 0.05);
+  --shadow-sm: 0 1px 3px rgba(20, 36, 30, 0.08), 0 1px 2px rgba(20, 36, 30, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 36, 30, 0.12), 0 2px 6px rgba(20, 36, 30, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --theme-primary: #4FA88A;
+    --theme-primary-hover: #62B89A;
+    --theme-primary-soft: #1E2E27;
+    --theme-sidebar: #0D1512;
+    --theme-accent: #D4A64A;
+    --theme-bg: #121512;
+    --theme-surface: #1A1F1B;
+    --theme-border: #2C3530;
+    --theme-text: #ECE8DF;
+    --theme-muted: #9AA39C;
+    --theme-success: #6DBA6A;
+    --theme-warning: #E0A23C;
+    --theme-danger: #E5675F;
+    --theme-info: #7FA9C2;
+    --theme-processed: #4EA39D;
+    --theme-inverse: #121512;
+
+    --focus-ring-primary: 0 0 0 3px rgba(79, 168, 138, 0.28);
+    --focus-ring-danger: 0 0 0 3px rgba(229, 103, 95, 0.28);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+}
+
+[data-theme="dark"] {
+  --theme-primary: #4FA88A;
+  --theme-primary-hover: #62B89A;
+  --theme-primary-soft: #1E2E27;
+  --theme-sidebar: #0D1512;
+  --theme-accent: #D4A64A;
+  --theme-bg: #121512;
+  --theme-surface: #1A1F1B;
+  --theme-border: #2C3530;
+  --theme-text: #ECE8DF;
+  --theme-muted: #9AA39C;
+  --theme-success: #6DBA6A;
+  --theme-warning: #E0A23C;
+  --theme-danger: #E5675F;
+  --theme-info: #7FA9C2;
+  --theme-processed: #4EA39D;
+  --theme-inverse: #121512;
+
+  --focus-ring-primary: 0 0 0 3px rgba(79, 168, 138, 0.28);
+  --focus-ring-danger: 0 0 0 3px rgba(229, 103, 95, 0.28);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-primary-soft: var(--theme-primary-soft);
+  --color-sidebar: var(--theme-sidebar);
+  --color-accent: var(--theme-accent);
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-border: var(--theme-border);
+  --color-text: var(--theme-text);
+  --color-muted: var(--theme-muted);
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-danger: var(--theme-danger);
+  --color-info: var(--theme-info);
+  --color-processed: var(--theme-processed);
+  --color-inverse: var(--theme-inverse);
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
